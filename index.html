@@ -840,10 +840,14 @@
           }
 
           const profile = await liff.getProfile();
-          if (urlParams.get('debug_uid') === '1') {
-  alert('你的專屬決鬥者 ID：\n' + currentUid);
-}
           currentUid = profile.userId || '';
+          if (urlParams.get('debug_uid') === '1') {
+            alert(
+              'UID: ' + (currentUid || '空值') +
+              '\nName: ' + (profile.displayName || '空值') +
+              '\nLoggedIn: ' + liff.isLoggedIn()
+            );
+          }
         } catch (err) {
           console.warn('LIFF 初始化或非 LINE 環境開啟:', err);
           // 若於一般外部瀏覽器直接開啟（無 ?uid），視為外部好友造卡訪客
